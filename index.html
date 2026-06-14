@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>琚老二酸浆面 — 襄阳非遗·琚湾酸浆面</title>
+<meta name="description" content="琚老二酸浆面，襄阳长征路老店，传承琚湾酸浆面非遗技艺。地道枣阳风味，一碗酸浆面，百年襄阳情。">
+<style>
+/* CSS reset */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;color:#2c1810;background:#fdf8f0;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-weight:700;letter-spacing:.02em}
+h2{font-size:clamp(1.5rem,3.5vw,2rem)}
+p{font-size:1.05rem;color:#5c4332}
+:root{--red:#b8262c;--red-dark:#8b1a1f;--brown:#6b3a2a;--gold:#c49560;--cream:#fdf8f0;--warm:#f5ebe0;--dark:#2c1810;--text:#5c4332;--nav-h:72px}
+
+/* Icon base */
+.icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon svg{display:block}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,248,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(180,130,90,.18);height:var(--nav-h);display:flex;align-items:center;padding:0 clamp(1rem,5vw,3rem)}
+nav .brand{font-size:1.25rem;font-weight:700;color:var(--red);display:flex;align-items:center;gap:8px;letter-spacing:.04em}
+nav .brand .icon{color:var(--gold)}
+nav .links{display:flex;gap:clamp(1rem,3vw,2rem);margin-left:auto;list-style:none}
+nav .links a{text-decoration:none;color:var(--text);font-size:.92rem;font-weight:500;position:relative;padding:4px 0;transition:color .25s}
+nav .links a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--red);transition:width .25s}
+nav .links a:hover{color:var(--red)}
+nav .links a:hover::after{width:100%}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--dark);padding:4px}
+@media(max-width:768px){nav .links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(253,248,240,.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(180,130,90,.18);padding:8px 0}nav .links.open{display:flex}nav .links a{display:block;padding:12px clamp(1rem,5vw,3rem);font-size:1rem}.nav-toggle{display:block}}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:rgba(20,8,4,.55);z-index:1}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(212,165,116,.18);border:1px solid rgba(212,165,116,.35);color:var(--gold);padding:6px 20px;border-radius:999px;font-size:.82rem;font-weight:500;letter-spacing:.06em;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);color:#fdf8f0;line-height:1.25;margin-bottom:.75rem;letter-spacing:.06em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:clamp(1rem,2.5vw,1.25rem);color:rgba(253,248,240,.7);margin-bottom:2.5rem;line-height:1.6}
+.hero .cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:8px;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .25s;letter-spacing:.03em}
+.btn .icon{width:20px;height:20px}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 4px 16px rgba(184,38,44,.35)}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#fdf8f0;border:1.5px solid rgba(253,248,240,.3)}
+.btn-outline:hover{background:rgba(253,248,240,.08);border-color:rgba(253,248,240,.5)}
+
+/* Sections */
+section{padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,3rem)}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;color:var(--red);font-weight:600;margin-bottom:.5rem}
+.section-title{font-size:clamp(1.5rem,3.5vw,2rem);color:var(--dark);margin-bottom:1rem;line-height:1.3}
+.section-desc{font-size:1.05rem;color:var(--text);max-width:640px;line-height:1.8}
+
+/* About */
+#about{background:var(--cream)}
+#about .section-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+#about .visual{aspect-ratio:4/3;border-radius:12px;overflow:hidden;position:relative}
+#about .visual img{width:100%;height:100%;object-fit:cover}
+#about .features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+#about .feature{display:flex;align-items:flex-start;gap:10px;padding:1rem;background:#fff;border-radius:8px;border:1px solid rgba(180,130,90,.12)}
+#about .feature .icon{color:var(--gold);margin-top:2px}
+#about .feature strong{display:block;font-size:.92rem;color:var(--dark);margin-bottom:2px}
+#about .feature span{font-size:.82rem;color:var(--text);line-height:1.5}
+@media(max-width:768px){#about .section-inner{grid-template-columns:1fr}#about .visual{aspect-ratio:3/2}}
+
+/* Story */
+#story{background:var(--warm);position:relative}
+#story::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#story .section-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+#story .text-block{border-left:3px solid var(--gold);padding-left:1.5rem}
+#story .highlight{background:var(--cream);border-radius:10px;padding:1.5rem;border:1px solid rgba(180,130,90,.15)}
+#story .highlight .num{font-size:2.5rem;font-weight:800;color:var(--red);line-height:1}
+#story .highlight .lbl{font-size:.85rem;color:var(--text);margin-top:4px}
+#story .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.5rem}
+@media(max-width:768px){#story .section-inner{grid-template-columns:1fr}#story .stats{grid-template-columns:1fr 1fr}}
+
+/* Menu */
+#menu{background:var(--cream)}
+#menu .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
+.menu-card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid rgba(180,130,90,.12);transition:all .3s}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(44,24,16,.08)}
+.menu-card .card-img{height:180px;position:relative;overflow:hidden}
+.menu-card .card-img img{width:100%;height:100%;object-fit:cover}
+.menu-card .card-body{padding:1.25rem}
+.menu-card h3{font-size:1.1rem;color:var(--dark);margin-bottom:.35rem}
+.menu-card .price{font-size:1.2rem;font-weight:700;color:var(--red);margin-bottom:.5rem}
+.menu-card .price small{font-size:.75rem;font-weight:400;color:var(--text)}
+.menu-card .desc{font-size:.85rem;color:var(--text);line-height:1.6}
+.menu-card .tag{display:inline-block;background:rgba(196,149,96,.15);color:var(--brown);font-size:.72rem;padding:3px 10px;border-radius:999px;margin-top:.75rem;font-weight:500}
+
+/* Location */
+#location{background:var(--dark);color:rgba(253,248,240,.8)}
+#location .section-label{color:var(--gold)}
+#location .section-title{color:#fdf8f0}
+#location .section-desc{color:rgba(253,248,240,.65)}
+#location .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,3rem);margin-top:2.5rem}
+#location .info-list{list-style:none;display:flex;flex-direction:column;gap:1.25rem}
+#location .info-list li{display:flex;align-items:flex-start;gap:12px;font-size:.95rem;line-height:1.6}
+#location .info-list .icon{color:var(--gold);margin-top:2px}
+#location .info-list strong{display:block;color:#fdf8f0;font-size:.82rem;margin-bottom:2px}
+#location .map-area{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#3e1f12,#4a2516);display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,165,116,.15)}
+#location .map-placeholder{text-align:center;color:rgba(253,248,240,.35)}
+#location .map-placeholder .icon{margin-bottom:.5rem}
+@media(max-width:768px){#location .loc-grid{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:#1a0d08;color:rgba(253,248,240,.4);text-align:center;padding:2rem;font-size:.82rem;border-top:1px solid rgba(212,165,116,.1)}
+footer strong{color:var(--gold)}
+
+/* Animations */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span> 琚老二酸浆面</div>
+  <button class="nav-toggle" aria-label="菜单" onclick="document.querySelector('nav .links').classList.toggle('open')"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></span></button>
+  <ul class="links">
+    <li><a href="#about">关于酸浆面</a></li>
+    <li><a href="#story">品牌故事</a></li>
+    <li><a href="#menu">招牌菜单</a></li>
+    <li><a href="#location">门店信息</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmciIGN4PSI1MCUiIGN5PSI2MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0YTI1MTYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxYTBkMDgiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJib3dsR3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4YjZiNGEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1YzNhMjgiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJicm90aEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjYzQ3MDQwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNhMDUwMzAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4MDMwMjAiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIFN0ZWFtIHdpc3BzIC0tPgogIDxnIG9wYWNpdHk9IjAuMDgiPgogICAgPHBhdGggZD0iTTMwMCAyMDAgUTMyMCAxNTAgMzEwIDEwMCBRMzAwIDUwIDMzMCAyMCIgc3Ryb2tlPSIjZmZmOGYwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik00MDAgMTgwIFE0MzAgMTQwIDQxMCA4MCBRMzkwIDQwIDQyMCAxMCIgc3Ryb2tlPSIjZmZmOGYwIiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwMCAyMTAgUTUyMCAxNjAgNTEwIDExMCBRNTAwIDYwIDUzMCAzMCIgc3Ryb2tlPSIjZmZmOGYwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICA8L2c+CiAgPCEtLSBCb3dsIGJvZHkgLS0+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjQyMCIgcng9IjE4MCIgcnk9IjgwIiBmaWxsPSJ1cmwoI2Jvd2xHcmFkKSIvPgogIDxyZWN0IHg9IjIyMCIgeT0iMjgwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjE0MCIgcng9IjEwIiBmaWxsPSJ1cmwoI2Jvd2xHcmFkKSIvPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIyODAiIHJ4PSIxODAiIHJ5PSI2MCIgZmlsbD0iIzZiNGEzMiIvPgogIDwhLS0gQnJvdGggc3VyZmFjZSAtLT4KICA8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMjc1IiByeD0iMTY1IiByeT0iNTAiIGZpbGw9InVybCgjYnJvdGhHcmFkKSIvPgogIDwhLS0gTm9vZGxlcyBvbiBzdXJmYWNlIC0tPgogIDxnIHN0cm9rZT0iI2U4Yzg3OCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNyI+CiAgICA8cGF0aCBkPSJNMjgwIDI3MCBRMzIwIDI2MCAzNjAgMjc1IFE0MDAgMjkwIDQ0MCAyNzAiLz4KICAgIDxwYXRoIGQ9Ik0zMDAgMjgwIFEzNTAgMjcwIDQwMCAyODUgUTQ1MCAzMDAgNTAwIDI4MCIvPgogICAgPHBhdGggZD0iTTMxMCAyNjUgUTM1MCAyNTUgMzkwIDI3MCIvPgogIDwvZz4KICA8IS0tIEdyZWVuIG9uaW9uIGdhcm5pc2ggLS0+CiAgPGcgZmlsbD0iIzZiOGUyMyIgb3BhY2l0eT0iMC42Ij4KICAgIDxjaXJjbGUgY3g9IjMyMCIgY3k9IjI1OCIgcj0iMyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjI2MiIgcj0iMi41Ii8+CiAgICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIyNTUiIHI9IjMiLz48Y2lyY2xlIGN4PSI0NjUiIGN5PSIyNjAiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjM4MCIgY3k9IjI1MiIgcj0iMi41Ii8+CiAgPC9nPgogIDwhLS0gQ2hpbGkgb2lsIHNwb3RzIC0tPgogIDxnIGZpbGw9IiNiODI2MmMiIG9wYWNpdHk9IjAuMzUiPgogICAgPGNpcmNsZSBjeD0iMzcwIiBjeT0iMjgwIiByPSI4Ii8+PGNpcmNsZSBjeD0iNDMwIiBjeT0iMjcwIiByPSI2Ii8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iMjg1IiByPSI1Ii8+CiAgPC9nPgogIDwhLS0gQ2hvcHN0aWNrcyAtLT4KICA8bGluZSB4MT0iMjUwIiB5MT0iMTgwIiB4Mj0iMzgwIiB5Mj0iMzAwIiBzdHJva2U9IiM4YjY5MTQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjI3MCIgeTE9IjE4MCIgeDI9IjQwMCIgeTI9IjMwMCIgc3Ryb2tlPSIjOGI2OTE0IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gV2FybSBnbG93IC0tPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIzNTAiIHJ4PSIyNTAiIHJ5PSIxMjAiIGZpbGw9IiNmZjhjMDAiIG9wYWNpdHk9IjAuMDQiLz4KPC9zdmc+" alt="酸浆面"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <div class="hero-badge">🏛 湖北枣阳非物质文化遗产</div>
+    <h1>琚老二<em>酸浆面</em></h1>
+    <p class="sub">一碗酸浆面，百年襄阳情。<br>琚湾古镇非遗技艺，传承三代人的地道酸爽。</p>
+    <div class="cta-group">
+      <a href="#menu" class="btn btn-primary"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 1 4 0v2h14"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M15 8h-5"/><path d="M15 12h-5"/></svg></span> 查看菜单</a>
+      <a href="#location" class="btn btn-outline"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> 导航到店</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="visual reveal"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2JnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRhMjUxNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJjMTgxMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNib3dsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzliN2I1YSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzVjM2EyOCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNicm90aCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMDkwNjAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNhMDUwMzAiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNjYmcpIi8+CiAgPCEtLSBTdGVhbSAtLT4KICA8ZyBvcGFjaXR5PSIwLjEiPgogICAgPHBhdGggZD0iTTE2MCAxMzAgUTE4MCA5MCAxNzAgNTAgUTE2MCAyMCAxOTAgMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0yNDAgMTIwIFEyNjAgODAgMjUwIDQwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDwhLS0gQm93bCAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjQwIiByeD0iMTIwIiByeT0iNTAiIGZpbGw9InVybCgjY2Jvd2wpIi8+CiAgPHJlY3QgeD0iODAiIHk9IjE1MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9InVybCgjY2Jvd2wpIi8+CiAgPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjE1MCIgcng9IjEyMCIgcnk9IjQwIiBmaWxsPSIjN2I1YTQyIi8+CiAgPCEtLSBCcm90aCAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTQ4IiByeD0iMTEwIiByeT0iMzMiIGZpbGw9InVybCgjY2Jyb3RoKSIvPgogIDwhLS0gTm9vZGxlcyAtLT4KICA8ZyBzdHJva2U9IiNlOGM4NzgiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC42Ij4KICAgIDxwYXRoIGQ9Ik0xMjAgMTQ1IFExNjAgMTM4IDIwMCAxNTAgUTI0MCAxNjIgMjgwIDE0NSIvPgogICAgPHBhdGggZD0iTTEzMCAxNTIgUTE3MCAxNDUgMjEwIDE1OCIvPgogIDwvZz4KICA8IS0tIEdhcm5pc2ggLS0+CiAgPGcgZmlsbD0iIzZiOGUyMyIgb3BhY2l0eT0iMC41Ij4KICAgIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzOCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjE0MCIgcj0iMS44Ii8+CiAgICA8Y2lyY2xlIGN4PSIyMzAiIGN5PSIxMzYiIHI9IjIiLz48Y2lyY2xlIGN4PSIyNDUiIGN5PSIxMzkiIHI9IjEuNSIvPgogIDwvZz4KICA8IS0tIFdhcm0gZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTkwIiByeD0iMTYwIiByeT0iNzAiIGZpbGw9IiNmZjhjMDAiIG9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+" alt="酸浆面"></div>
+    <div class="reveal">
+      <div class="section-label">非物质文化遗产</div>
+      <h2 class="section-title">什么是琚湾酸浆面？</h2>
+      <p class="section-desc">酸浆面发源于湖北枣阳琚湾镇，距今已有<strong>两百余年</strong>历史。以自然发酵的酸浆水为汤底，配以手擀碱水面，酸香醇厚、回味悠长，是襄阳地区最具代表性的传统面食之一，已列入<strong>枣阳市非物质文化遗产</strong>名录。</p>
+      <div class="features">
+        <div class="feature"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31a2 2 0 0 1-.37 1.19L4.74 18.4A2 2 0 0 0 6.41 21h11.18a2 2 0 0 0 1.67-2.6L14.37 10.5A2 2 0 0 1 14 9.31V2"/><path d="M8.5 2h7"/><path d="M14 9.3V2"/></svg></span><div><strong>天然发酵</strong><span>以老浆水自然发酵，不加醋精，酸味醇正柔和</span></div></div>
+        <div class="feature"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></span><div><strong>手工擀面</strong><span>碱水面手工擀制，筋道爽滑，久煮不烂</span></div></div>
+        <div class="feature"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><div><strong>古法秘方</strong><span>传承两百年的配方，汤底香料多达十余味</span></div></div>
+        <div class="feature"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg></span><div><strong>非遗传承</strong><span>枣阳市官方认定的非物质文化遗产技艺</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">品牌故事</div>
+      <h2 class="section-title">琚老二：三代人的一碗面</h2>
+      <div class="text-block">
+        <p class="section-desc">琚老二酸浆面扎根<strong>襄阳市长征路</strong>，传承琚湾酸浆面的地道风味。从祖辈在琚湾古镇的老灶台，到如今襄阳城区的热闹门店，三代人坚守同一口老浆、同一份匠心。</p>
+        <p class="section-desc" style="margin-top:1rem">每日清晨新鲜发酵的酸浆，配上现擀现切的碱水面，浇上一勺滚烫的红油臊子——这碗面，吃过的人都说&ldquo;就是这个味儿&rdquo;。</p>
+      </div>
+      <div class="stats">
+        <div class="highlight"><div class="num">3</div><div class="lbl">代传承</div></div>
+        <div class="highlight"><div class="num">200+</div><div class="lbl">年历史</div></div>
+        <div class="highlight"><div class="num">非遗</div><div class="lbl">官方认证</div></div>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center">
+      <div style="background:linear-gradient(135deg,#6b3a2a,#4a2516);border-radius:10px;padding:2rem;color:rgba(253,248,240,.7);font-size:.95rem;line-height:1.8">
+        <p style="font-size:1.1rem;color:var(--gold);font-weight:600;margin-bottom:.75rem">&ldquo;做面如做人，酸浆见良心&rdquo;</p>
+        <p>—— 琚老二酸浆面 店训</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">招牌菜单</div>
+      <h2 class="section-title">一碗入魂的酸浆面</h2>
+      <p class="section-desc" style="margin:0 auto">每一碗都是现点现做，酸浆现舀，面条现煮，保证最佳口感。</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="card-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2JnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRhMjUxNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJjMTgxMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNib3dsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzliN2I1YSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzVjM2EyOCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNicm90aCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMDkwNjAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNhMDUwMzAiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNjYmcpIi8+CiAgPCEtLSBTdGVhbSAtLT4KICA8ZyBvcGFjaXR5PSIwLjEiPgogICAgPHBhdGggZD0iTTE2MCAxMzAgUTE4MCA5MCAxNzAgNTAgUTE2MCAyMCAxOTAgMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0yNDAgMTIwIFEyNjAgODAgMjUwIDQwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDwhLS0gQm93bCAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjQwIiByeD0iMTIwIiByeT0iNTAiIGZpbGw9InVybCgjY2Jvd2wpIi8+CiAgPHJlY3QgeD0iODAiIHk9IjE1MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9InVybCgjY2Jvd2wpIi8+CiAgPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjE1MCIgcng9IjEyMCIgcnk9IjQwIiBmaWxsPSIjN2I1YTQyIi8+CiAgPCEtLSBCcm90aCAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTQ4IiByeD0iMTEwIiByeT0iMzMiIGZpbGw9InVybCgjY2Jyb3RoKSIvPgogIDwhLS0gTm9vZGxlcyAtLT4KICA8ZyBzdHJva2U9IiNlOGM4NzgiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC42Ij4KICAgIDxwYXRoIGQ9Ik0xMjAgMTQ1IFExNjAgMTM4IDIwMCAxNTAgUTI0MCAxNjIgMjgwIDE0NSIvPgogICAgPHBhdGggZD0iTTEzMCAxNTIgUTE3MCAxNDUgMjEwIDE1OCIvPgogIDwvZz4KICA8IS0tIEdhcm5pc2ggLS0+CiAgPGcgZmlsbD0iIzZiOGUyMyIgb3BhY2l0eT0iMC41Ij4KICAgIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzOCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjE0MCIgcj0iMS44Ii8+CiAgICA8Y2lyY2xlIGN4PSIyMzAiIGN5PSIxMzYiIHI9IjIiLz48Y2lyY2xlIGN4PSIyNDUiIGN5PSIxMzkiIHI9IjEuNSIvPgogIDwvZz4KICA8IS0tIFdhcm0gZ2xvdyAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTkwIiByeD0iMTYwIiByeT0iNzAiIGZpbGw9IiNmZjhjMDAiIG9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+" alt="招牌酸浆面"></div>
+        <div class="card-body"><h3>招牌酸浆面</h3><div class="price">¥12 <small>/ 碗</small></div><p class="desc">经典原味酸浆面，手工碱水面配老坛酸浆汤底，撒上葱花、香菜、花生碎，酸香开胃。</p><span class="tag">🔥 镇店之宝</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2JnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzVjMjAxOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzNlMWYxMiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNicm90aCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNjNDMwMzAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4YjFhMWYiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNzYmcpIi8+CiAgPCEtLSBTdGVhbSAtLT4KICA8ZyBvcGFjaXR5PSIwLjA4Ij4KICAgIDxwYXRoIGQ9Ik0xNzAgMTMwIFExOTAgODUgMTgwIDQ1IFExNzAgMTAgMjAwIC0xMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTIzMCAxMjAgUTI1MCA3NSAyNDAgMzUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDwhLS0gQm93bCAtLT4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjQwIiByeD0iMTIwIiByeT0iNTAiIGZpbGw9IiM0YTMwMjAiLz4KICA8cmVjdCB4PSI4MCIgeT0iMTUwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0iIzVjMzgyNCIvPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxNTAiIHJ4PSIxMjAiIHJ5PSI0MCIgZmlsbD0iIzRhMzAyMCIvPgogIDwhLS0gUmVkIGJyb3RoIC0tPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxNDgiIHJ4PSIxMTAiIHJ5PSIzMyIgZmlsbD0idXJsKCNzYnJvdGgpIi8+CiAgPCEtLSBSZWQgb2lsIHNsaWNrcyAtLT4KICA8ZyBmaWxsPSIjYjgyNjJjIiBvcGFjaXR5PSIwLjQiPgogICAgPGNpcmNsZSBjeD0iMTcwIiBjeT0iMTQwIiByPSIxMCIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjE0OCIgcj0iOCIvPgogICAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMTM4IiByPSI2Ii8+PGNpcmNsZSBjeD0iMTQwIiBjeT0iMTUwIiByPSI3Ii8+CiAgPC9nPgogIDwhLS0gTm9vZGxlcyAtLT4KICA8ZyBzdHJva2U9IiNlMGMwNjAiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC41NSI+CiAgICA8cGF0aCBkPSJNMTIwIDE0OCBRMTYwIDE0MCAyMDAgMTUyIFEyNDAgMTY0IDI4MCAxNDgiLz4KICAgIDxwYXRoIGQ9Ik0xMzAgMTU1IFExNzAgMTQ4IDIxMCAxNjAiLz4KICA8L2c+CiAgPCEtLSBDaGlsaSBnYXJuaXNoIC0tPgogIDxnIGZpbGw9IiNmZjQ0NDQiIG9wYWNpdHk9IjAuNSI+CiAgICA8Y2lyY2xlIGN4PSIxNjAiIGN5PSIxMzgiIHI9IjIiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxMzUiIHI9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTQwIiByPSIyIi8+CiAgPC9nPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxOTAiIHJ4PSIxNjAiIHJ5PSI3MCIgZmlsbD0iI2ZmNDQyMiIgb3BhY2l0eT0iMC4wNCIvPgo8L3N2Zz4=" alt="红油臊子酸浆面"></div>
+        <div class="card-body"><h3>红油臊子酸浆面</h3><div class="price">¥16 <small>/ 碗</small></div><p class="desc">在经典酸浆面上浇一勺秘制红油肉臊，麻辣鲜香，层次更丰富，重口味必选。</p><span class="tag">⭐ 人气推荐</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNlMWYxMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFhMGQwOCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJicm90aCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4YjY5NDIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1YzNhMmEiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNiYmcpIi8+CiAgPCEtLSBTdGVhbSAtLT4KICA8ZyBvcGFjaXR5PSIwLjA4Ij4KICAgIDxwYXRoIGQ9Ik0xNjAgMTMwIFExODAgOTAgMTcwIDUwIFExNjAgMjAgMTkwIDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0yMzAgMTIwIFEyNTAgODAgMjQwIDQwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDwvZz4KICA8IS0tIEJvd2wgLS0+CiAgPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI0MCIgcng9IjEyMCIgcnk9IjUwIiBmaWxsPSIjM2EyNTE4Ii8+CiAgPHJlY3QgeD0iODAiIHk9IjE1MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9IiM0YTMwMjAiLz4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTUwIiByeD0iMTIwIiByeT0iNDAiIGZpbGw9IiMzYTI1MTgiLz4KICA8IS0tIEJyb3RoIC0tPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxNDgiIHJ4PSIxMTAiIHJ5PSIzMyIgZmlsbD0idXJsKCNiYnJvdGgpIi8+CiAgPCEtLSBCZWVmIHBpZWNlcyAtLT4KICA8ZyBmaWxsPSIjNmIzYTJhIiBvcGFjaXR5PSIwLjUiPgogICAgPHJlY3QgeD0iMTUwIiB5PSIxMzgiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxNSIgcng9IjMiLz4KICAgIDxyZWN0IHg9IjIxMCIgeT0iMTQwIiB3aWR0aD0iMjUiIGhlaWdodD0iMTIiIHJ4PSIzIi8+CiAgICA8cmVjdCB4PSIxODAiIHk9IjE0NSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMiIvPgogIDwvZz4KICA8IS0tIE5vb2RsZXMgLS0+CiAgPGcgc3Ryb2tlPSIjZDRhNTc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNSI+CiAgICA8cGF0aCBkPSJNMTIwIDE0OCBRMTYwIDE0MCAyMDAgMTUyIFEyNDAgMTY0IDI4MCAxNDgiLz4KICAgIDxwYXRoIGQ9Ik0xMzAgMTU1IFExNzAgMTQ4IDIxMCAxNjAiLz4KICA8L2c+CiAgPCEtLSBHcmVlbiBnYXJuaXNoIC0tPgogIDxnIGZpbGw9IiM2YjhlMjMiIG9wYWNpdHk9IjAuNCI+CiAgICA8Y2lyY2xlIGN4PSIxNzAiIGN5PSIxMzUiIHI9IjIuNSIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEzOCIgcj0iMiIvPgogIDwvZz4KICA8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTkwIiByeD0iMTYwIiByeT0iNzAiIGZpbGw9IiNkNGE1NzQiIG9wYWNpdHk9IjAuMDQiLz4KPC9zdmc+" alt="牛肉酸浆面"></div>
+        <div class="card-body"><h3>牛肉酸浆面</h3><div class="price">¥22 <small>/ 碗</small></div><p class="desc">大块卤牛肉搭配酸浆面，牛肉酥烂入味，与酸汤相得益彰，一碗管饱。</p><span class="tag">🥩 硬菜之选</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;font-size:.88rem;color:var(--text)">另有卤鸡蛋 ¥2、卤豆干 ¥3、凉拌小菜 ¥6 等佐面小食可选</p>
+  </div>
+</section>
+
+<section id="location">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+      <div class="section-label">门店信息</div>
+      <h2 class="section-title">欢迎到店品尝</h2>
+      <p class="section-desc" style="margin:0 auto">襄阳城区黄金地段，交通便利，随时欢迎新老顾客光临。</p>
+    </div>
+    <div class="loc-grid reveal">
+      <div>
+        <ul class="info-list">
+          <li><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong>门店地址</strong>湖北省襄阳市樊城区长征路 琚老二酸浆面</div></li>
+          <li><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div><strong>营业时间</strong>每日 06:00 — 21:00</div></li>
+          <li><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><strong>联系电话</strong>欢迎到店咨询</div></li>
+          <li><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M16 6v6"/><path d="M2 12h20"/><path d="M4 18h1"/><path d="M19 18h1"/><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><strong>交通方式</strong>襄阳市区多路公交可达长征路，自驾导航搜索「琚老二酸浆面」</div></li>
+        </ul>
+      </div>
+      <div class="map-area" style="position:relative">
+        <iframe src="https://map.baidu.com/search/%E8%A5%84%E9%98%B3%E5%B8%82%E6%A8%8A%E5%9F%8E%E5%8C%BA%E9%95%BF%E5%BE%81%E8%B7%AF%20%E7%90%9A%E8%80%81%E4%BA%8C%E9%85%B8%E6%B5%86%E9%9D%A2" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" title="襄阳市长征路琚老二酸浆面"></iframe><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span><p>襄阳市长征路</p><p style="font-size:.78rem;margin-top:.25rem">琚老二酸浆面</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>琚老二酸浆面</strong> · 襄阳长征路 · 琚湾酸浆面非遗传承</p>
+  <p style="margin-top:.35rem">一碗酸浆面，百年襄阳情</p>
+</footer>
+
+<script>
+(function(){
+  var observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  document.querySelectorAll("nav .links a").forEach(a=>{a.addEventListener("click",()=>document.querySelector("nav .links").classList.remove("open"))});
+})();
+</script>
+</body>
+</html>
